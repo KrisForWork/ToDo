@@ -9,7 +9,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -27,15 +26,6 @@ class TodoViewModel @Inject constructor(
 
     init {
         loadTodos()
-        observeTodos()
-    }
-
-    private fun observeTodos() {
-        viewModelScope.launch {
-            // Наблюдаем за изменениями в БД
-            // Для этого нужно обновить UseCase и Repository
-            // Пока оставим как есть, будет обновляться при каждом изменении
-        }
     }
 
     fun loadTodos() {
@@ -49,7 +39,6 @@ class TodoViewModel @Inject constructor(
     fun toggleTodo(id: Int) {
         viewModelScope.launch {
             toggleTodoUseCase(id)
-            // Перезагружаем данные после изменения
             loadTodos()
         }
     }

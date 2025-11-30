@@ -14,11 +14,19 @@ import com.example.todo.presentation.ui.component.TodoListItem
 @Composable
 fun TodoListScreen(
     todos: List<TodoItem>,
+    isLoading: Boolean = false,
     onTodoClick: (TodoItem) -> Unit,
     onTodoChecked: (TodoItem) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    if (todos.isEmpty()) {
+    if (isLoading) {
+        Box(
+            modifier = modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator()
+        }
+    } else if (todos.isEmpty()) {
         Box(
             modifier = modifier.fillMaxSize(),
             contentAlignment = Alignment.Center

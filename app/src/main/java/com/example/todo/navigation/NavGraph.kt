@@ -23,6 +23,7 @@ fun NavGraph(
         composable(Screen.TodoList.route) {
             TodoListScreen(
                 todos = viewModel.todos.collectAsState().value,
+                isLoading = viewModel.isLoading.collectAsState().value, // Добавляем параметр загрузки
                 onTodoClick = { todo ->
                     navController.navigate(Screen.TodoDetail.createRoute(todo.id))
                 },
@@ -34,7 +35,7 @@ fun NavGraph(
 
         composable(Screen.TodoDetail.route) { navBackStackEntry ->
             val todoId = navBackStackEntry.arguments?.getString("todoId")?.toIntOrNull() ?: 0
-            val todo = viewModel.todos.collectAsState().value.find { it.id == todoId }
+            val todo = viewModel.todos.value.find { it.id == todoId }
 
             if (todo != null) {
                 TodoDetailScreen(
